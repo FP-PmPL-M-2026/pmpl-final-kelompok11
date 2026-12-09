@@ -22,10 +22,10 @@ Waterfall. The application has a small and clearly defined scope. The developmen
 
 | Day | Step | Output |
 |---|---|---|
-| 1 | Plan | `01_plan.md` |
-| 2–3 | Requirements | `02_requirements md` |
-| 4–5 | Use Case | `03_use_case/` |
-| 6–7 | Design | `04_design.md` |
-| 8–11 | Code | C++ source code in `src/` |
-| 12–13 | Test | `05_testing.md` |
-| 14 | Final Review and Presentation | `README.md` and `slides.pdf` |
+| 1 (Monday, 7 December 2026) | Plan and Requirements | `01_plan.md` and `02_requirements.md` |
+| 2 (Tuesday, 8 December 2026) | Use Case | Use case diagram and `use_cases.md` |
+| 3 (Wednesday, 9 December 2026) | Design | `04_design.md` |
+| 4 (Thursday, 10 December 2026) | Code | C++ source code in `src/` |
+| 5 (Friday, 11 December 2026) | Code | Completed C++ source code in `src/` |
+| 6 (Saturday, 12 December 2026) | Test | `05_testing.md` |
+| 7 (Sunday, 13 December 2026) | Final Review and Presentation | `README.md` and `slides.pdf` |
