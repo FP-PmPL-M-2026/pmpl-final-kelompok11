@@ -17,18 +17,23 @@ private:
     int nextItemId;
     int nextClaimId;
 
-    void showUserMenu();
+    // Menu functions
     void showAdminMenu();
+    bool adminLogin();
+    void logoutAdmin();
 
+    // User functions
     void reportItem(std::string type);
     void viewItems();
     void searchItems();
     void submitClaim();
 
+    // Admin functions
     void verifyReports();
     void verifyClaims();
     void updateItemStatus();
 
+    // Data management
     void saveData();
     void loadData();
 

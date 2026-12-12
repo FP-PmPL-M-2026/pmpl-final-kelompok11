@@ -12,9 +12,12 @@ rectangle "Department Lost and Found System" {
     usecase "View Items" as UC3
     usecase "Search Items" as UC4
     usecase "Submit Claim" as UC5
-    usecase "Verify Reports" as UC6
-    usecase "Verify Claims" as UC7
-    usecase "Update Item Status" as UC8
+
+    usecase "Admin Login" as UC6
+    usecase "Verify Reports" as UC7
+    usecase "Verify Claims" as UC8
+    usecase "Update Item Status" as UC9
+    usecase "Admin Logout" as UC10
 
 }
 
@@ -24,9 +27,17 @@ User --> UC3
 User --> UC4
 User --> UC5
 
-Admin --> UC3
 Admin --> UC6
+Admin --> UC10
+Admin --> UC3
 Admin --> UC7
 Admin --> UC8
+Admin --> UC9
+
+note right of UC9
+  Admin must login
+  before accessing
+  administrative features.
+end note
 
 @enduml

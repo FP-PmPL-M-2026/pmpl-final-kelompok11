@@ -1,17 +1,10 @@
-# Compiled C++ files
+# Compiled files
 *.exe
 *.out
 *.o
-*.obj
 
-# IDE and editor files
+# IDE files
 .vscode/
-.idea/
 
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# Temporary files
-*.tmp
-*.log
+# Admin credentials
+/config/admin_config.txt

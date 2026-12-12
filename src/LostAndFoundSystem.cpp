@@ -16,58 +16,21 @@ LostAndFoundSystem::LostAndFoundSystem() {
     loadData();
 }
 
+
 void LostAndFoundSystem::showMainMenu() {
-    int choice;
+    int choice = 0;
 
     do {
         cout << "\n====================================\n";
         cout << " DEPARTMENT LOST AND FOUND SYSTEM\n";
         cout << "====================================\n";
-        cout << "1. User Menu\n";
-        cout << "2. Admin Menu\n";
-        cout << "3. Exit\n";
-        cout << "Choose menu: ";
-
-        if (!(cin >> choice)) {
-            cout << "Invalid input!\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
-
-        switch (choice) {
-            case 1:
-                showUserMenu();
-                break;
-
-            case 2:
-                showAdminMenu();
-                break;
-
-            case 3:
-                saveData();
-                cout << "Thank you for using the system!\n";
-                break;
-
-            default:
-                cout << "Invalid choice. Please try again.\n";
-        }
-
-    } while (choice != 3);
-}
-
-
-void LostAndFoundSystem::showUserMenu() {
-    int choice;
-
-    do {
-        cout << "\n========== USER MENU ==========\n";
         cout << "1. Report Lost Item\n";
         cout << "2. Report Found Item\n";
         cout << "3. View Items\n";
         cout << "4. Search Items\n";
         cout << "5. Submit Claim\n";
-        cout << "6. Back to Main Menu\n";
+        cout << "6. Admin Login\n";
+        cout << "7. Exit\n";
         cout << "Choose menu: ";
 
         if (!(cin >> choice)) {
@@ -99,18 +62,53 @@ void LostAndFoundSystem::showUserMenu() {
                 break;
 
             case 6:
-                cout << "Returning to main menu...\n";
+                if (adminLogin()) {
+                    showAdminMenu();
+                }
+                break;
+
+            case 7:
+                saveData();
+                cout << "Thank you for using the system!\n";
                 break;
 
             default:
-                cout << "Invalid choice!\n";
+                cout << "Invalid choice. Please try again.\n";
         }
 
-    } while (choice != 6);
+    } while (choice != 7);
+}
+
+bool LostAndFoundSystem::adminLogin() {
+    string storedPassword;
+    string enteredPassword;
+
+    ifstream configFile("config/admin_config.txt");
+
+    if (!configFile.is_open()) {
+        cout << "\nError: Admin configuration file not found!\n";
+        return false;
+    }
+
+    getline(configFile, storedPassword);
+    configFile.close();
+
+    cout << "\n========== ADMIN LOGIN ==========\n";
+    cout << "Enter Admin Password: ";
+
+    cin >> enteredPassword;
+
+    if (enteredPassword == storedPassword) {
+        cout << "\nLogin successful!\n";
+        return true;
+    }
+
+    cout << "\nInvalid password! Access denied.\n";
+    return false;
 }
 
 void LostAndFoundSystem::showAdminMenu() {
-    int choice;
+    int choice = 0;
 
     do {
         cout << "\n========== ADMIN MENU ==========\n";
@@ -118,7 +116,7 @@ void LostAndFoundSystem::showAdminMenu() {
         cout << "2. Verify Reports\n";
         cout << "3. Verify Claims\n";
         cout << "4. Update Item Status\n";
-        cout << "5. Back to Main Menu\n";
+        cout << "5. Logout\n";
         cout << "Choose menu: ";
 
         if (!(cin >> choice)) {
@@ -146,7 +144,7 @@ void LostAndFoundSystem::showAdminMenu() {
                 break;
 
             case 5:
-                cout << "Returning to main menu...\n";
+                logoutAdmin();
                 break;
 
             default:
@@ -155,6 +153,13 @@ void LostAndFoundSystem::showAdminMenu() {
 
     } while (choice != 5);
 }
+
+void LostAndFoundSystem::logoutAdmin() {
+    cout << "\nAdmin logged out successfully.\n";
+    cout << "Returning to main menu...\n";
+}
+
+
 
 
 void LostAndFoundSystem::reportItem(string type) {

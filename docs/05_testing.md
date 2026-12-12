@@ -24,15 +24,20 @@
 | TC-07 | Verify Claims | Admin can approve claims | CLM1 approved successfully | PASS |
 | TC-08 | Update Item Status | Item status changes to RETURNED | ITM2 updated successfully | PASS |
 | TC-09 | Data Persistence | Data remains after restarting the application | Data loaded correctly after restart | PASS |
+| TC-10 | Admin Login (Correct Password) | Admin can access the Admin Menu with the correct password | Login successful and Admin Menu displayed | PASS |
+| TC-11 | Admin Login (Incorrect Password) | Access is denied when an incorrect password is entered | Invalid password message displayed and access denied | PASS |
+| TC-12 | Admin Logout | Admin returns to the Main Menu after logout | Logout successful and Main Menu displayed | PASS |
 
 ## Testing Summary
 
-- Total Test Cases: 9
-- Passed: 9
+- Total Test Cases: 12
+- Passed: 12
 - Failed: 0
 
-All test cases passed successfully. The system performs its main functions correctly, including item reporting, searching, claim processing, status updates, and CSV data persistence.
+All test cases passed successfully. The system performs its main functions correctly, including item reporting, searching, claim processing, status updates, admin authentication, admin logout, and CSV data persistence.
 
 ## Conclusion
 
-The Department Lost and Found System has passed all planned functional tests. The application is ready for final documentation and project presentation.
+The Department Lost and Found System has passed all 12 functional test cases. The application successfully implements its main features, including item management, claim processing, admin authentication, and local data persistence.
+
+The application is ready for final documentation and project presentation.
