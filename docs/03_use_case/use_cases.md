@@ -96,14 +96,6 @@
 - **Description:** Allows admins to authenticate before accessing administrative features.
 - **Precondition:** The application is running and the admin configuration file is available.
 - **Main Flow:**
-  1. Admin selects the Admin Login
-
-### UC-06: Admin Login
-
-- **Actor:** Admin
-- **Description:** Allows admins to authenticate before accessing administrative features.
-- **Precondition:** The application is running and the admin configuration file is available.
-- **Main Flow:**
   1. Admin selects the Admin Login menu.
   2. The system asks for the admin password.
   3. Admin enters the password.
@@ -151,19 +143,19 @@
 ### UC-09: Update Item Status
 
 - **Actor:** Admin
-- **Description:** Allows admins to update an item's status after its handover or return.
-- **Precondition:** Admin has successfully logged in and the item exists.
+- **Description:** Allows admins to mark a claimed item as returned after its handover.
+- **Precondition:** Admin has successfully logged in and the target item has CLAIMED status.
 - **Main Flow:**
   1. Admin selects the Update Item Status menu.
-  2. The system displays available items.
-  3. Admin enters the Item ID.
-  4. The system checks whether the item exists.
-  5. Admin selects the new item status.
-  6. The system updates the item status.
+  2. Admin enters the Item ID.
+  3. The system checks whether the item exists and has CLAIMED status.
+  4. The system displays the item details and asks for handover confirmation.
+  5. Admin confirms the handover.
+  6. The system updates the item status to RETURNED.
 - **Alternative Flow:**
-  - If the Item ID does not exist, the system displays an error message.
-  - If the selected status is invalid, the system asks the admin to enter a valid status.
-- **Postcondition:** The item status is updated.
+  - If the Item ID does not exist or the item status is not CLAIMED, the system displays a message and cancels the update.
+  - If admin cancels the confirmation, the item status remains unchanged.
+- **Postcondition:** The item status is updated to RETURNED.
 
 ### UC-10: Admin Logout
 

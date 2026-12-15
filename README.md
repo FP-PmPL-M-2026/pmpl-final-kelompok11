@@ -34,8 +34,6 @@ The system provides a simple way to manage item reports and claim requests using
 
 ## Project Structure
 
-## Project Structure
-
 ```text
 FP_PMPL11/
 ├── config/
@@ -103,7 +101,7 @@ The application uses local files to store information:
 - `database/claims.csv` stores claim requests.
 - `config/admin_config.txt` stores the admin password locally.
 
-Item and claim data is saved automatically when the application exits.
+Item and claim data is saved automatically whenever changes occur and when the application exits.
 
 The admin configuration file is excluded from the public Git repository.
 

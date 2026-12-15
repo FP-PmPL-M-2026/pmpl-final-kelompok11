@@ -1,1 +1,3 @@
 itemId,itemName,description,location,type,status,reporterName
+"ITM1","Black Wallet","Contains student ID card","Library","LOST","REJECTED","Ahmad"
+"ITM2","Blue Water Bottle","Blue bottle with a sticker","Classroom A101","FOUND","RETURNED","Budi"
