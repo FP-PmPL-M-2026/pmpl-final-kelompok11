@@ -1,4 +1,4 @@
-#include "Claim.h"
+#include "claim.h"
 #include <iostream>
 
 Claim::Claim() {

@@ -126,7 +126,7 @@ The application uses local files for data storage.
 | `database/claims.csv` | Stores submitted item claims. |
 | `config/admin_config.txt` | Stores the admin password locally. |
 
-The system loads saved item and claim data when the application starts and saves changes when the application exits.
+The system loads saved item and claim data when the application starts and automatically saves data whenever item reports, claims, or item statuses are successfully modified.
 
 The admin configuration file is kept locally and excluded from the public Git repository.
 
@@ -136,11 +136,12 @@ The admin configuration file is kept locally and excluded from the public Git re
 
 - PENDING: Waiting for admin verification.
 - AVAILABLE: Approved found item available for claiming.
+- APPROVED: Approved lost item report.
 - REJECTED: Report rejected by admin.
 - CLAIMED: Claim approved, but handover is not yet confirmed.
 - RETURNED: Item has been handed over to its owner.
 
-Lost item reports can use PENDING or REJECTED while being reviewed. They are not available for claiming.
+Lost item reports use PENDING, APPROVED, or REJECTED statuses. They are not available for claiming.
 
 ### Claim Status
 

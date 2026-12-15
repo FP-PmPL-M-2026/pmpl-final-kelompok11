@@ -79,6 +79,7 @@ void LostAndFoundSystem::showMainMenu() {
     } while (choice != 7);
 }
 
+
 bool LostAndFoundSystem::adminLogin() {
     string storedPassword;
     string enteredPassword;
@@ -93,10 +94,20 @@ bool LostAndFoundSystem::adminLogin() {
     getline(configFile, storedPassword);
     configFile.close();
 
+    // Remove trailing carriage return if present
+    if (!storedPassword.empty() && storedPassword.back() == '\r') {
+        storedPassword.pop_back();
+    }
+
+    if (storedPassword.empty()) {
+        cout << "\nError: Admin password is empty!\n";
+        return false;
+    }
+
     cout << "\n========== ADMIN LOGIN ==========\n";
     cout << "Enter Admin Password: ";
 
-    cin >> enteredPassword;
+    getline(cin >> ws, enteredPassword);
 
     if (enteredPassword == storedPassword) {
         cout << "\nLogin successful!\n";
@@ -106,6 +117,7 @@ bool LostAndFoundSystem::adminLogin() {
     cout << "\nInvalid password! Access denied.\n";
     return false;
 }
+
 
 void LostAndFoundSystem::showAdminMenu() {
     int choice = 0;
@@ -162,6 +174,7 @@ void LostAndFoundSystem::logoutAdmin() {
 
 
 
+
 void LostAndFoundSystem::reportItem(string type) {
     string itemName;
     string description;
@@ -185,6 +198,12 @@ void LostAndFoundSystem::reportItem(string type) {
     cout << "Your Name      : ";
     getline(cin, reporterName);
 
+    if (itemName.empty() || description.empty() ||
+        location.empty() || reporterName.empty()) {
+        cout << "\nError: All fields must be filled in!\n";
+        return;
+    }
+
     string itemId = "ITM" + to_string(nextItemId++);
 
     Item newItem(
@@ -199,10 +218,13 @@ void LostAndFoundSystem::reportItem(string type) {
 
     items.push_back(newItem);
 
+    saveData();
+
     cout << "\nReport submitted successfully!\n";
     cout << "Your Item ID : " << itemId << "\n";
     cout << "Status       : PENDING\n";
 }
+
 
 
 void LostAndFoundSystem::viewItems() {
@@ -223,6 +245,7 @@ void LostAndFoundSystem::viewItems() {
 }
 
 
+
 void LostAndFoundSystem::searchItems() {
     string keyword;
     bool found = false;
@@ -230,8 +253,13 @@ void LostAndFoundSystem::searchItems() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
     cout << "\n========== SEARCH ITEMS ==========\n";
-    cout << "Enter item name: ";
+    cout << "Enter keyword (name, description, or location): ";
     getline(cin, keyword);
+
+    if (keyword.empty()) {
+        cout << "\nError: Search keyword cannot be empty.\n";
+        return;
+    }
 
     // Convert keyword to lowercase
     transform(keyword.begin(), keyword.end(),
@@ -242,15 +270,32 @@ void LostAndFoundSystem::searchItems() {
 
     for (int i = 0; i < items.size(); i++) {
         string itemName = items[i].getItemName();
+        string description = items[i].getDescription();
+        string location = items[i].getLocation();
 
-        // Convert item name to lowercase
+        // Convert item information to lowercase
         transform(itemName.begin(), itemName.end(),
                   itemName.begin(),
                   [](unsigned char c) {
                       return tolower(c);
                   });
 
-        if (itemName.find(keyword) != string::npos) {
+        transform(description.begin(), description.end(),
+                  description.begin(),
+                  [](unsigned char c) {
+                      return tolower(c);
+                  });
+
+        transform(location.begin(), location.end(),
+                  location.begin(),
+                  [](unsigned char c) {
+                      return tolower(c);
+                  });
+
+        if (itemName.find(keyword) != string::npos ||
+            description.find(keyword) != string::npos ||
+            location.find(keyword) != string::npos) {
+
             items[i].displayItem();
             found = true;
         }
@@ -260,6 +305,8 @@ void LostAndFoundSystem::searchItems() {
         cout << "\nNo matching items found.\n";
     }
 }
+
+
 
 
 void LostAndFoundSystem::submitClaim() {
@@ -272,6 +319,11 @@ void LostAndFoundSystem::submitClaim() {
     cout << "\n========== SUBMIT CLAIM ==========\n";
     cout << "Enter Item ID: ";
     getline(cin, itemId);
+
+    if (itemId.empty()) {
+        cout << "\nError: Item ID cannot be empty.\n";
+        return;
+    }
 
     // Find the requested item
     int itemIndex = -1;
@@ -297,6 +349,11 @@ void LostAndFoundSystem::submitClaim() {
     cout << "Ownership Description: ";
     getline(cin, ownershipDescription);
 
+    if (claimantName.empty() || ownershipDescription.empty()) {
+        cout << "\nError: All fields must be filled in!\n";
+        return;
+    }
+
     string claimId = "CLM" + to_string(nextClaimId++);
 
     Claim newClaim(
@@ -309,16 +366,21 @@ void LostAndFoundSystem::submitClaim() {
 
     claims.push_back(newClaim);
 
+    saveData();
+
     cout << "\nClaim submitted successfully!\n";
     cout << "Claim ID: " << claimId << "\n";
     cout << "Status  : PENDING\n";
 }
 
 
+
+
 void LostAndFoundSystem::verifyReports() {
     cout << "\n========== VERIFY REPORTS ==========\n";
 
     bool found = false;
+    bool dataChanged = false;
 
     for (int i = 0; i < items.size(); i++) {
         if (items[i].getStatus() == "PENDING") {
@@ -347,11 +409,13 @@ void LostAndFoundSystem::verifyReports() {
                         items[i].updateStatus("APPROVED");
                     }
 
+                    dataChanged = true;
                     cout << "Report approved successfully!\n";
                     break;
 
                 case 2:
                     items[i].updateStatus("REJECTED");
+                    dataChanged = true;
                     cout << "Report rejected.\n";
                     break;
 
@@ -365,14 +429,21 @@ void LostAndFoundSystem::verifyReports() {
         }
     }
 
+    if (dataChanged) {
+        saveData();
+    }
+
     if (!found) {
         cout << "No pending reports available.\n";
     }
 }
 
 
+
+
 void LostAndFoundSystem::verifyClaims() {
     bool found = false;
+    bool dataChanged = false;
 
     for (int i = 0; i < claims.size(); i++) {
         if (claims[i].getStatus() == "PENDING") {
@@ -381,8 +452,12 @@ void LostAndFoundSystem::verifyClaims() {
             claims[i].displayClaim();
 
             cout << "Approve this claim? (Y/N): ";
+
             char choice;
             cin >> choice;
+
+            // Clear remaining input from the buffer
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
             if (choice == 'Y' || choice == 'y') {
                 bool itemAvailable = false;
@@ -414,17 +489,27 @@ void LostAndFoundSystem::verifyClaims() {
                     claims[i].updateStatus("REJECTED");
                     cout << "Claim rejected. Item is no longer available.\n";
                 }
-            } else {
+            } else if (choice == 'N' || choice == 'n') {
                 claims[i].updateStatus("REJECTED");
                 cout << "Claim rejected.\n";
+            } else {
+                cout << "Invalid choice. Claim skipped.\n";
+                continue;
             }
+
+            dataChanged = true;
         }
+    }
+
+    if (dataChanged) {
+        saveData();
     }
 
     if (!found) {
         cout << "No pending claims found.\n";
     }
 }
+
 
 
 void LostAndFoundSystem::updateItemStatus() {
@@ -435,6 +520,11 @@ void LostAndFoundSystem::updateItemStatus() {
     cout << "\n========== UPDATE ITEM STATUS ==========\n";
     cout << "Enter Item ID: ";
     getline(cin, itemId);
+
+    if (itemId.empty()) {
+        cout << "\nError: Item ID cannot be empty.\n";
+        return;
+    }
 
     bool found = false;
 
@@ -454,13 +544,19 @@ void LostAndFoundSystem::updateItemStatus() {
             cout << "\nConfirm that the item has been handed over? (Y/N): ";
             cin >> confirmation;
 
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
             if (confirmation == 'Y' || confirmation == 'y') {
                 items[i].updateStatus("RETURNED");
 
+                saveData();
+
                 cout << "\nItem status updated successfully!\n";
                 cout << "New Status: RETURNED\n";
-            } else {
+            } else if (confirmation == 'N' || confirmation == 'n') {
                 cout << "\nStatus update cancelled.\n";
+            } else {
+                cout << "\nInvalid confirmation. Status remains unchanged.\n";
             }
 
             return;
@@ -473,50 +569,66 @@ void LostAndFoundSystem::updateItemStatus() {
 }
 
 
+
+
+
 void LostAndFoundSystem::saveData() {
+    bool itemsSaved = false;
+    bool claimsSaved = false;
+
     // Save item data
     ofstream itemFile("database/items.csv");
 
-    if (!itemFile.is_open()) {
-        cout << "Error: Unable to save items.csv\n";
-        return;
+    if (itemFile.is_open()) {
+        itemFile << "itemId,itemName,description,location,type,status,reporterName\n";
+
+        for (Item& item : items) {
+            itemFile << quoted(item.getItemId()) << ","
+                     << quoted(item.getItemName()) << ","
+                     << quoted(item.getDescription()) << ","
+                     << quoted(item.getLocation()) << ","
+                     << quoted(item.getType()) << ","
+                     << quoted(item.getStatus()) << ","
+                     << quoted(item.getReporterName()) << "\n";
+        }
+
+        itemFile.close();
+        itemsSaved = !itemFile.fail();
     }
-
-    itemFile << "itemId,itemName,description,location,type,status,reporterName\n";
-
-    for (int i = 0; i < items.size(); i++) {
-        itemFile << quoted(items[i].getItemId()) << ","
-                 << quoted(items[i].getItemName()) << ","
-                 << quoted(items[i].getDescription()) << ","
-                 << quoted(items[i].getLocation()) << ","
-                 << quoted(items[i].getType()) << ","
-                 << quoted(items[i].getStatus()) << ","
-                 << quoted(items[i].getReporterName()) << "\n";
-    }
-
-    itemFile.close();
 
     // Save claim data
     ofstream claimFile("database/claims.csv");
 
-    if (!claimFile.is_open()) {
-        cout << "Error: Unable to save claims.csv\n";
-        return;
+    if (claimFile.is_open()) {
+        claimFile << "claimId,itemId,claimantName,ownershipDescription,status\n";
+
+        for (Claim& claim : claims) {
+            claimFile << quoted(claim.getClaimId()) << ","
+                      << quoted(claim.getItemId()) << ","
+                      << quoted(claim.getClaimantName()) << ","
+                      << quoted(claim.getOwnershipDescription()) << ","
+                      << quoted(claim.getStatus()) << "\n";
+        }
+
+        claimFile.close();
+        claimsSaved = !claimFile.fail();
     }
 
-    claimFile << "claimId,itemId,claimantName,ownershipDescription,status\n";
-
-    for (int i = 0; i < claims.size(); i++) {
-        claimFile << quoted(claims[i].getClaimId()) << ","
-                  << quoted(claims[i].getItemId()) << ","
-                  << quoted(claims[i].getClaimantName()) << ","
-                  << quoted(claims[i].getOwnershipDescription()) << ","
-                  << quoted(claims[i].getStatus()) << "\n";
+    // Display save result
+    if (itemsSaved && claimsSaved) {
+        cout << "Data saved successfully!\n";
     }
+    else {
+        cout << "\nWarning: Some data could not be saved!\n";
 
-    claimFile.close();
+        if (!itemsSaved) {
+            cout << "- Failed to save items.csv\n";
+        }
 
-    cout << "Data saved successfully!\n";
+        if (!claimsSaved) {
+            cout << "- Failed to save claims.csv\n";
+        }
+    }
 }
 
 void LostAndFoundSystem::loadData() {
@@ -525,6 +637,34 @@ void LostAndFoundSystem::loadData() {
 
     nextItemId = 1;
     nextClaimId = 1;
+
+    // Validate ID format and extract numeric part
+    auto parseIdNumber = [](const string& id, const string& prefix, int& number) -> bool {
+        if (id.size() <= prefix.size() ||
+            id.compare(0, prefix.size(), prefix) != 0) {
+            return false;
+        }
+
+        for (size_t i = prefix.size(); i < id.size(); i++) {
+            if (!isdigit(static_cast<unsigned char>(id[i]))) {
+                return false;
+            }
+        }
+
+        try {
+            long long parsed = stoll(id.substr(prefix.size()));
+
+            if (parsed < 1 || parsed >= numeric_limits<int>::max()) {
+                return false;
+            }
+
+            number = static_cast<int>(parsed);
+            return true;
+        }
+        catch (...) {
+            return false;
+        }
+    };
 
     // Load item data
     ifstream itemFile("database/items.csv");
@@ -548,12 +688,17 @@ void LostAndFoundSystem::loadData() {
             if (!(ss >> quoted(status) >> comma) || comma != ',') continue;
             if (!(ss >> quoted(reporterName))) continue;
 
+            int idNumber;
+
+            if (!parseIdNumber(itemId, "ITM", idNumber)) {
+                continue;
+            }
+
             items.push_back(Item(
                 itemId, itemName, description,
                 location, type, status, reporterName
             ));
 
-            int idNumber = stoi(itemId.substr(3));
             if (idNumber >= nextItemId) {
                 nextItemId = idNumber + 1;
             }
@@ -582,12 +727,17 @@ void LostAndFoundSystem::loadData() {
             if (!(ss >> quoted(ownershipDescription) >> comma) || comma != ',') continue;
             if (!(ss >> quoted(status))) continue;
 
+            int idNumber;
+
+            if (!parseIdNumber(claimId, "CLM", idNumber)) {
+                continue;
+            }
+
             claims.push_back(Claim(
                 claimId, itemId, claimantName,
                 ownershipDescription, status
             ));
 
-            int idNumber = stoi(claimId.substr(3));
             if (idNumber >= nextClaimId) {
                 nextClaimId = idNumber + 1;
             }

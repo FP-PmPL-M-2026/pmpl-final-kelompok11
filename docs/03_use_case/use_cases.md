@@ -97,3 +97,81 @@
 - **Precondition:** The application is running and the admin configuration file is available.
 - **Main Flow:**
   1. Admin selects the Admin Login
+
+### UC-06: Admin Login
+
+- **Actor:** Admin
+- **Description:** Allows admins to authenticate before accessing administrative features.
+- **Precondition:** The application is running and the admin configuration file is available.
+- **Main Flow:**
+  1. Admin selects the Admin Login menu.
+  2. The system asks for the admin password.
+  3. Admin enters the password.
+  4. The system compares the entered password with the stored password.
+  5. The system grants access if the password is correct.
+  6. The system displays the Admin Menu.
+- **Alternative Flow:**
+  - If the password is incorrect, the system displays an access denied message and returns to the Main Menu.
+  - If the configuration file is unavailable, the system displays an error message.
+- **Postcondition:** Admin successfully accesses the administrative menu.
+
+### UC-07: Verify Reports
+
+- **Actor:** Admin
+- **Description:** Allows admins to review and approve or reject submitted item reports.
+- **Precondition:** Admin has successfully logged in and pending reports exist.
+- **Main Flow:**
+  1. Admin selects the Verify Reports menu.
+  2. The system displays pending item reports.
+  3. Admin selects an item report.
+  4. The system asks the admin to approve or reject the report.
+  5. Admin selects the verification result.
+  6. The system updates the report status.
+- **Alternative Flow:**
+  - If no pending reports exist, the system displays a message indicating that no reports are available.
+- **Postcondition:** The item report status is updated.
+
+### UC-08: Verify Claims
+
+- **Actor:** Admin
+- **Description:** Allows admins to review and approve or reject submitted item claims.
+- **Precondition:** Admin has successfully logged in and pending claims exist.
+- **Main Flow:**
+  1. Admin selects the Verify Claims menu.
+  2. The system displays pending claim requests.
+  3. Admin selects a claim.
+  4. The system displays the claim information.
+  5. Admin reviews the ownership description.
+  6. Admin approves or rejects the claim.
+  7. The system updates the claim status.
+- **Alternative Flow:**
+  - If no pending claims exist, the system displays a message indicating that no claims are available.
+- **Postcondition:** The claim status is updated.
+
+### UC-09: Update Item Status
+
+- **Actor:** Admin
+- **Description:** Allows admins to update an item's status after its handover or return.
+- **Precondition:** Admin has successfully logged in and the item exists.
+- **Main Flow:**
+  1. Admin selects the Update Item Status menu.
+  2. The system displays available items.
+  3. Admin enters the Item ID.
+  4. The system checks whether the item exists.
+  5. Admin selects the new item status.
+  6. The system updates the item status.
+- **Alternative Flow:**
+  - If the Item ID does not exist, the system displays an error message.
+  - If the selected status is invalid, the system asks the admin to enter a valid status.
+- **Postcondition:** The item status is updated.
+
+### UC-10: Admin Logout
+
+- **Actor:** Admin
+- **Description:** Allows authenticated admins to leave the administrative menu and return to the Main Menu.
+- **Precondition:** Admin has successfully logged in.
+- **Main Flow:**
+  1. Admin selects the Logout menu.
+  2. The system ends the admin session.
+  3. The system displays the Main Menu.
+- **Postcondition:** Admin is logged out and returned to the Main Menu.
