@@ -34,9 +34,12 @@ The system provides a simple way to manage item reports and claim requests using
 
 ## Project Structure
 
+## Project Structure
+
+```text
 FP_PMPL11/
 ├── config/
-│   └── admin_config.txt (local only, excluded from Git)
+│   └── admin_config.txt       # Local only, excluded from Git
 ├── database/
 │   ├── items.csv
 │   └── claims.csv
@@ -61,6 +64,9 @@ FP_PMPL11/
 │   └── LostAndFoundSystem.cpp
 ├── .gitignore
 └── README.md
+```
+
+**Note:** `config/admin_config.txt` is stored locally and excluded from Git.
 
 ## How to Compile and Run
 
